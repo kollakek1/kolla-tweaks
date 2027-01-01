@@ -4,67 +4,40 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.runtime.Composable
+import androidx.activity.viewModels
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kolla.tweaks.ui.AppViewModel
+import com.kolla.tweaks.ui.KollaRoot
+import com.kolla.tweaks.ui.theme.KollaTheme
 
+/**
+ * Single activity host: edge-to-edge, theme mode from [AppViewModel.themeMode], the shell
+ * [KollaRoot], and an ON_RESUME hook that asks the ViewModel to reconcile (debounced to 1.5 s).
+ */
 class MainActivity : ComponentActivity() {
+    private val appViewModel: AppViewModel by viewModels { AppViewModel.factory(application) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            val vm: TweaksViewModel = viewModel { TweaksViewModel() }
-            val state by vm.state.collectAsStateWithLifecycle()
-            KollaTheme {
-                TweaksScreen(
-                    state = state,
-                    onRefresh = vm::refresh,
-                    onEnableFullAod = vm::enableFullAod,
-                    onDisableFullAod = vm::disableFullAod,
-                )
+            val themeMode by appViewModel.themeMode.collectAsStateWithLifecycle()
+            val lifecycleOwner = LocalLifecycleOwner.current
+            DisposableEffect(lifecycleOwner) {
+                val observer = LifecycleEventObserver { _, event ->
+                    if (event == Lifecycle.Event.ON_RESUME) appViewModel.onAppResume()
+                }
+                lifecycleOwner.lifecycle.addObserver(observer)
+                onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+            }
+            KollaTheme(themeMode = themeMode) {
+                KollaRoot(vm = appViewModel)
             }
         }
     }
-}
-
-private val LightColors = lightColorScheme(
-    primary = Color(0xFF006B54),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFF9BF6D7),
-    onPrimaryContainer = Color(0xFF002118),
-    secondary = Color(0xFF4B635A),
-    secondaryContainer = Color(0xFFCDE9DC),
-    onSecondaryContainer = Color(0xFF082019),
-    background = Color(0xFFF5FBF7),
-    surface = Color(0xFFF5FBF7),
-    surfaceContainerLow = Color(0xFFEFF6F1),
-    surfaceContainerHigh = Color(0xFFE4EBE6),
-)
-
-private val DarkColors = darkColorScheme(
-    primary = Color(0xFF7FDBBB),
-    onPrimary = Color(0xFF003829),
-    primaryContainer = Color(0xFF00513D),
-    onPrimaryContainer = Color(0xFF9BF6D7),
-    secondary = Color(0xFFB1CCC0),
-    secondaryContainer = Color(0xFF344B43),
-    onSecondaryContainer = Color(0xFFCDE9DC),
-    background = Color(0xFF101512),
-    surface = Color(0xFF101512),
-    surfaceContainerLow = Color(0xFF181D1A),
-    surfaceContainerHigh = Color(0xFF222824),
-)
-
-@Composable
-fun KollaTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = if (isSystemInDarkTheme()) DarkColors else LightColors,
-        content = content,
-    )
 }

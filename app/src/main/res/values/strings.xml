@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kolla Tweaks</string>
+    <!-- Displayed by Vector (LSPosed) in its module list. -->
+    <string name="xposed_description">Единый твикер для OriginOS 7: Root-инструменты, хуки System UI и GameCube, откаты и резервные копии.</string>
 </resources>

@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Adaptive launcher icon background («Kolla mark» deep ink). -->
     <color name="ic_launcher_background">#0E2A22</color>
-    <color name="launch_background">#FFFBFE</color>
+    <!-- Launch window background: warm oat paper (light). values-night overrides it with deep ink. -->
+    <color name="launch_background">#F1EFE7</color>
+
+    <!-- Code / log palette (always dark, both themes). -->
+    <color name="kolla_code_background">#07110E</color>
+    <color name="kolla_code_foreground">#D5E5DE</color>
+    <color name="kolla_code_muted">#8CA79D</color>
+    <color name="kolla_code_command">#7EE0C4</color>
+    <color name="kolla_code_success">#8BE0A9</color>
+    <color name="kolla_code_warning">#F6CC70</color>
+    <color name="kolla_code_error">#FF9E96</color>
 </resources>

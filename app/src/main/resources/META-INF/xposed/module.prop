@@ -1,0 +1,10 @@
+# libxposed module metadata (Java Properties format).
+# Vector v2.2 loads a module as MODERN when targetApiVersion >= 101.
+minApiVersion=102
+targetApiVersion=102
+# false: scope.list is only a recommendation; the user may add/remove any app.
+staticScope=false
+# App-update hot reload is offered to running targets; onHotReloading() must return true.
+autoHotReload=true
+# Default for hooks that leave ExceptionMode.DEFAULT. "protective" catches hooker exceptions.
+exceptionMode=protective
