@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Adaptive launcher icon background («Kolla mark» deep ink). -->
-    <color name="ic_launcher_background">#0E2A22</color>
+    <!-- Adaptive launcher icon background is a gradient vector: drawable/ic_launcher_background.xml. -->
     <!-- Launch window background: warm oat paper (light). values-night overrides it with deep ink. -->
     <color name="launch_background">#F1EFE7</color>
 

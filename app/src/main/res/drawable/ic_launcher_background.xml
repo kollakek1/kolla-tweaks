@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Kolla Tweaks launcher icon background: full-bleed mint-to-teal gradient of the Kolla mark.
+    Any adaptive-icon mask (circle, squircle, rounded square) crops the same calm gradient.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="10"
+                android:startY="4"
+                android:endX="100"
+                android:endY="104">
+                <item android:offset="0.0" android:color="#FFA8F3D8" />
+                <item android:offset="0.52" android:color="#FF4DC2A6" />
+                <item android:offset="1.0" android:color="#FF1E8A84" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft top-left light wash so the tile reads as satin, not flat. -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="26"
+                android:centerY="18"
+                android:gradientRadius="74">
+                <item android:offset="0.0" android:color="#45FFFFFF" />
+                <item android:offset="0.55" android:color="#10FFFFFF" />
+                <item android:offset="1.0" android:color="#00FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

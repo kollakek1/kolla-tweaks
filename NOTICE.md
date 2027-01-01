@@ -1,6 +1,7 @@
 # Kolla Tweaks — лицензии и благодарности
 
 Kolla Tweaks 2.0 — собственное приложение-твикер для iQOO Neo10 (OriginOS 7 / Android 17).
+Собственный код проекта распространяется под лицензией MIT (см. `LICENSE`).
 Оно не является форком OriginHooks, OriginRE (ZeroXWare) или LiquidVivo и не использует их имя,
 иконки, ресурсы или бинарные файлы.
 

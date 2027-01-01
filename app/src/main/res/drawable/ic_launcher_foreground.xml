@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Placeholder logo for the adaptive launcher icon (108x108dp, content kept inside the 66dp
-    safe zone): a ring with a lightning bolt ("one tap" power). Replace with final brand art later.
+    Kolla mark foreground (108x108dp, everything inside the 66dp safe zone):
+    rounded ink "K" (vertical stem + upper arm + lower leg) and the apricot dot, with a faint
+    orbit arc echoing the System Pulse motif. Matches BrandMark in the app UI and docs/banner.png.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
@@ -9,15 +10,42 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Ring -->
+    <!-- Orbit accent: thin, low-contrast arc around the mark. -->
     <path
-        android:pathData="M35,54 a19,19 0 1,0 38,0 a19,19 0 1,0 -38,0"
-        android:fillColor="@android:color/transparent"
-        android:strokeColor="#ECFDF5"
-        android:strokeWidth="3.5" />
+        android:pathData="M25.5,54 A28.5,28.5 0 1,1 54,82.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#2EFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
 
-    <!-- Bolt -->
+    <!-- Vertical stem of K. -->
     <path
-        android:pathData="M57.5,38.5 L45.5,56.5 L53,56.5 L50.5,69.5 L62.5,50.5 L55,50.5 Z"
-        android:fillColor="#86EFAC" />
+        android:pathData="M43,38 L43,70"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF0B241D"
+        android:strokeWidth="8.4"
+        android:strokeLineCap="round" />
+
+    <!-- Upper arm of K. -->
+    <path
+        android:pathData="M44,56.5 L61.5,39.5"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF0B241D"
+        android:strokeWidth="8.4"
+        android:strokeLineCap="round" />
+
+    <!-- Lower leg of K. -->
+    <path
+        android:pathData="M48,56.5 L63,70"
+        android:fillColor="#00000000"
+        android:strokeColor="#FF0B241D"
+        android:strokeWidth="8.4"
+        android:strokeLineCap="round" />
+
+    <!-- Apricot dot (top-right), with an ink outline so it pops on the mint tile. -->
+    <path
+        android:pathData="M65.9,34.5 a4.6,4.6 0 1,0 9.2,0 a4.6,4.6 0 1,0 -9.2,0"
+        android:fillColor="#FFFFB690"
+        android:strokeColor="#FF0B241D"
+        android:strokeWidth="1.8" />
 </vector>

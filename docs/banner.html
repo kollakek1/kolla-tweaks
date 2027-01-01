@@ -1,0 +1,265 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Kolla Tweaks — banner</title>
+<style>
+  @font-face {
+    font-family: 'Onest'; font-style: normal; font-weight: 400 800; font-display: block;
+    src: url('fonts/onest-cyrillic.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  @font-face {
+    font-family: 'Onest'; font-style: normal; font-weight: 400 800; font-display: block;
+    src: url('fonts/onest-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 700; font-display: block;
+    src: url('fonts/jetbrains-mono-cyrillic.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 700; font-display: block;
+    src: url('fonts/jetbrains-mono-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0B100E; }
+  body {
+    width: 1280px; height: 640px; overflow: hidden; position: relative;
+    font-family: 'Onest', 'Segoe UI', sans-serif; color: #E4EAE4;
+    background: #0B100E;
+  }
+  .glow-a {
+    position: absolute; width: 900px; height: 900px; right: -260px; top: -420px;
+    background: radial-gradient(circle, rgba(116,221,185,.30) 0%, rgba(116,221,185,.10) 42%, transparent 68%);
+  }
+  .glow-b {
+    position: absolute; width: 760px; height: 760px; left: -220px; bottom: -420px;
+    background: radial-gradient(circle, rgba(255,182,144,.20) 0%, rgba(255,182,144,.05) 45%, transparent 68%);
+  }
+  .grain {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(228,234,228,.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(110deg, rgba(0,0,0,.7), transparent 55%);
+  }
+  .orbit { position: absolute; right: -70px; top: -150px; width: 520px; height: 520px; opacity: .9; }
+  .orbit i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(116,221,185,.22); }
+  .orbit i:nth-child(2) { inset: 64px; border-style: dashed; border-color: rgba(116,221,185,.26); }
+  .orbit i:nth-child(3) { inset: 128px; border-color: rgba(116,221,185,.14); }
+  .orbit b { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #FFB690; left: 70px; top: 96px; box-shadow: 0 0 22px rgba(255,182,144,.6); }
+  .orbit em { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #74DDB9; left: 252px; top: 408px; box-shadow: 0 0 16px rgba(116,221,185,.7); }
+
+  .left { position: absolute; left: 68px; top: 46px; width: 740px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .mark { width: 54px; height: 54px; border-radius: 17px; background: linear-gradient(135deg, #9BF0D2 0%, #4DC2A6 55%, #1E8A84 100%); box-shadow: 0 10px 30px rgba(45,160,128,.35); }
+  .brand-name { font-weight: 800; font-size: 25px; letter-spacing: -.4px; line-height: 1; }
+  .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #8CA79D; text-transform: uppercase; margin-top: 6px; }
+
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 1.8px; color: #8BE8C4; margin-bottom: 12px; }
+  h1 { margin: 0; font-size: 68px; line-height: 1.02; letter-spacing: -2.4px; font-weight: 800; color: #EEF4EF; }
+  h1 .accent { color: #FFB690; }
+  h1 .soft { color: #A7B6AD; font-weight: 700; }
+  .lead { margin: 20px 0 0; font-size: 20px; line-height: 1.45; color: #C0C9C0; max-width: 660px; font-weight: 450; }
+  .lead b { color: #E4EAE4; font-weight: 650; }
+
+  .pills { display: flex; gap: 10px; margin-top: 24px; flex-wrap: nowrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 15px; white-space: nowrap;
+    border-radius: 999px; background: rgba(255,255,255,.045); border: 1px solid rgba(214,232,222,.15);
+    font-size: 14px; font-weight: 600; color: #DCE6DF;
+  }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: #74DDB9; }
+  .pill.amber i { background: #FFB690; }
+  .pill.mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 500; color: #C8D4CC; }
+
+  .foot { position: absolute; left: 68px; bottom: 34px; display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8CA79D; letter-spacing: .2px; }
+  .foot i { width: 7px; height: 7px; border-radius: 50%; background: #74DDB9; }
+
+  /* ---- mini phone ---- */
+  .phone {
+    position: absolute; right: 72px; top: 30px; width: 340px; height: 580px; border-radius: 46px;
+    background: #0A0F0D; border: 1px solid rgba(255,255,255,.09);
+    box-shadow: 0 50px 110px rgba(0,0,0,.62), 0 12px 30px rgba(0,0,0,.42), inset 0 0 0 7px #0F1512;
+    padding: 15px;
+  }
+  .screen {
+    width: 100%; height: 100%; border-radius: 34px; background: #0B100E; overflow: hidden; position: relative;
+    padding: 12px 13px 0; border: 1px solid rgba(214,232,222,.06);
+  }
+  .screen:before {
+    content: ''; position: absolute; width: 300px; height: 300px; right: -120px; top: -130px;
+    background: radial-gradient(circle, rgba(116,221,185,.22), transparent 65%);
+  }
+  .sbar { display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: #E4EAE4; padding: 2px 6px 9px; }
+  .sbar span:last-child { color: #A7B6AD; letter-spacing: 1px; }
+  .shead { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; position: relative; }
+  .shead .mark { width: 32px; height: 32px; border-radius: 10px; box-shadow: none; }
+  .shead .t { font-size: 15px; font-weight: 750; letter-spacing: -.2px; }
+  .shead .st { font-size: 9px; color: #9FB0A7; margin-top: 2px; font-weight: 500; }
+
+  .pulse {
+    position: relative; border-radius: 20px; padding: 12px 12px 10px;
+    background: #131916; border: 1px solid rgba(214,232,222,.10); overflow: hidden;
+  }
+  .pulse:after {
+    content: ''; position: absolute; width: 190px; height: 190px; right: -80px; top: -90px;
+    background: radial-gradient(circle, rgba(116,221,185,.22), transparent 66%);
+  }
+  .eyebrow-s { font-family: 'JetBrains Mono', monospace; font-size: 7.5px; font-weight: 600; letter-spacing: 1.4px; color: #8CA79D; }
+  .pulse h3 { margin: 4px 0 2px; font-size: 18px; font-weight: 750; letter-spacing: -.3px; color: #EEF4EF; }
+  .pulse .sub { font-size: 9px; color: #A9B8AF; font-weight: 500; }
+  .cells { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(214,232,222,.10); position: relative; z-index: 1; }
+  .cell { padding: 0 7px; border-left: 1px solid rgba(214,232,222,.09); }
+  .cell:first-child { padding-left: 0; border-left: 0; }
+  .cell .k { font-family: 'JetBrains Mono', monospace; font-size: 7px; letter-spacing: 1px; color: #8CA79D; font-weight: 600; }
+  .cell .v { font-size: 11px; font-weight: 700; margin-top: 4px; display: flex; align-items: center; gap: 4px; color: #E4EAE4; }
+  .cell .v i { width: 5px; height: 5px; border-radius: 50%; background: #74DDB9; }
+  .cell .h { font-size: 7.5px; color: #8CA79D; margin-top: 2px; }
+
+  .pending {
+    margin-top: 8px; display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 14px;
+    background: rgba(243,195,79,.10); border: 1px solid rgba(243,195,79,.22);
+  }
+  .pending .ic { width: 24px; height: 24px; border-radius: 8px; background: #F3C34F; color: #271900; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+  .pending .txt { flex: 1; font-size: 8.5px; font-weight: 600; color: #E9DFC4; line-height: 1.25; }
+  .pending .txt span { display: block; color: #B6A77E; font-weight: 500; font-size: 7.5px; margin-top: 1px; }
+  .pending .btn { padding: 5px 9px; border-radius: 999px; background: #F3C34F; color: #271900; font-size: 8px; font-weight: 750; }
+
+  .sec { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 2px 6px; }
+  .sec b { font-size: 12.5px; font-weight: 750; letter-spacing: -.1px; }
+  .sec span { font-size: 8.5px; font-weight: 600; color: #8BE8C4; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cat { border-radius: 15px; background: #131916; border: 1px solid rgba(214,232,222,.09); padding: 8px 9px 9px; }
+  .cat .tile { width: 23px; height: 23px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; margin-bottom: 6px; }
+  .cat .n { font-size: 10px; font-weight: 700; line-height: 1.2; letter-spacing: -.1px; white-space: nowrap; }
+  .cat .m { font-size: 7.5px; color: #8CA79D; margin-top: 3px; font-weight: 500; }
+  .cat .bar { height: 2.5px; border-radius: 99px; background: rgba(255,255,255,.08); margin-top: 6px; overflow: hidden; }
+  .cat .bar i { display: block; height: 100%; width: 45%; border-radius: 99px; background: #74DDB9; }
+  .c1 .tile { background: #30347A; color: #C2C5FF; }
+  .c2 .tile { background: #004E5D; color: #9ADFEC; }
+  .c3 .tile { background: #554000; color: #F3C34F; }
+  .c4 .tile { background: #5C2F4E; color: #F7B7D4; }
+  .c4 .bar i { width: 33%; }
+
+  .dock {
+    position: absolute; left: 16px; right: 16px; bottom: 14px; height: 46px; border-radius: 21px;
+    background: rgba(31,39,34,.92); border: 1px solid rgba(214,232,222,.13);
+    display: flex; align-items: center; justify-content: space-around; padding: 0 8px;
+    box-shadow: 0 14px 28px rgba(0,0,0,.45);
+  }
+  .dock div { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 6.5px; font-weight: 650; color: #8FA198; }
+  .dock div.on { color: #A9EFD7; }
+  .dock .cap { width: 42px; height: 22px; border-radius: 11px; display: flex; align-items: center; justify-content: center; }
+  .dock div.on .cap { background: #00513E; }
+  .dock svg { width: 14px; height: 14px; display: block; }
+</style>
+</head>
+<body>
+  <div class="glow-a"></div>
+  <div class="glow-b"></div>
+  <div class="grain"></div>
+  <div class="orbit"><i></i><i></i><i></i><b></b><em></em></div>
+
+  <div class="left">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 39V16" stroke="#0B241D" stroke-width="6.4" stroke-linecap="round"/>
+        <path d="M20 29.5L33.5 15.5" stroke="#0B241D" stroke-width="6.4" stroke-linecap="round"/>
+        <path d="M25.5 28.5L37.5 39.5" stroke="#0B241D" stroke-width="6.4" stroke-linecap="round"/>
+        <circle cx="41" cy="13.5" r="3.6" fill="#FFB690" stroke="#10372D" stroke-width="1.2"/>
+      </svg>
+      <div>
+        <div class="brand-name">Kolla Tweaks</div>
+        <div class="brand-sub">Quiet Control Deck · v2.0.0</div>
+      </div>
+    </div>
+
+    <div class="eyebrow">iQOO Neo10 · OriginOS 7 · Android 17</div>
+    <h1>Тихий пульт<br><span class="soft">для громких</span><br>твиков<span class="accent">.</span></h1>
+    <p class="lead">Один APK: <b>Root-инструменты</b>, <b>хуки System UI и GameCube</b> через Vector (libxposed API 102) и <b>откаты</b>, которым можно доверять.</p>
+
+    <div class="pills">
+      <div class="pill"><i></i>6 твиков</div>
+      <div class="pill amber"><i></i>Откат и копии</div>
+      <div class="pill"><i></i>Безопасный режим</div>
+      <div class="pill mono">libxposed 102</div>
+    </div>
+  </div>
+
+  <div class="foot"><i></i>Kolla Tweaks 2.0.0 · PD2425_A_17.2.15.3.W10 · Manager + модуль в одном APK</div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="sbar"><span>20:48</span><span>5G · 87%</span></div>
+      <div class="shead">
+        <svg class="mark" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 39V16" stroke="#0B241D" stroke-width="6.4" stroke-linecap="round"/>
+          <path d="M20 29.5L33.5 15.5" stroke="#0B241D" stroke-width="6.4" stroke-linecap="round"/>
+          <path d="M25.5 28.5L37.5 39.5" stroke="#0B241D" stroke-width="6.4" stroke-linecap="round"/>
+          <circle cx="41" cy="13.5" r="3.6" fill="#FFB690" stroke="#10372D" stroke-width="1.2"/>
+        </svg>
+        <div>
+          <div class="t">Kolla Tweaks</div>
+          <div class="st">iQOO Neo10 · OriginOS 7</div>
+        </div>
+      </div>
+
+      <div class="pulse">
+        <div class="eyebrow-s">СОСТОЯНИЕ СИСТЕМЫ</div>
+        <h3>Всё под контролем</h3>
+        <div class="sub">6 твиков включено · root временный</div>
+        <div class="cells">
+          <div class="cell"><div class="k">ROOT</div><div class="v"><i></i>Активен</div><div class="h">до перезагрузки</div></div>
+          <div class="cell"><div class="k">VECTOR</div><div class="v"><i></i>Подключён</div><div class="h">2 области</div></div>
+          <div class="cell"><div class="k">ОТКАТ</div><div class="v">10 снимков</div><div class="h">последний 18:40</div></div>
+        </div>
+      </div>
+
+      <div class="pending">
+        <div class="ic">↻</div>
+        <div class="txt">1 твик ждёт перезапуска<span>GameCube · Статистика сессии</span></div>
+        <div class="btn">Перезапустить</div>
+      </div>
+
+      <div class="sec"><b>Категории</b><span>Все твики →</span></div>
+      <div class="grid">
+        <div class="cat c1">
+          <div class="tile">⇄</div>
+          <div class="n">Xposed и System UI</div>
+          <div class="m">3 из 3 включено</div>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="cat c2">
+          <div class="tile">▭</div>
+          <div class="n">Остров и статус-бар</div>
+          <div class="m">1 из 1 включено</div>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="cat c3">
+          <div class="tile">☾</div>
+          <div class="n">Локскрин и AOD</div>
+          <div class="m">1 из 1 включено</div>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="cat c4">
+          <div class="tile">✦</div>
+          <div class="n">Игры и GameCube</div>
+          <div class="m">1 из 2 включено</div>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="dock">
+      <div class="on"><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></span>Главная</div>
+      <div><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Твики</div>
+      <div><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 5.6v5.6c0 4.3-2.9 7.6-7 9.3-4.1-1.7-7-5-7-9.3V5.6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></span>Откат</div>
+      <div><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4.5 12 2.5-6H22"/></svg></span>Система</div>
+      <div><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span>Настройки</div>
+    </div>
+  </div>
+</body>
+</html>
